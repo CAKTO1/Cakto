@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CAKTO</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#111;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:15px;
+}
+
+.box{
+width:100%;
+max-width:380px;
+background:#1c1c1c;
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,.5);
+text-align:center;
+}
+
+h1{
+color:#00e676;
+margin-bottom:20px;
+font-size:32px;
+}
+
+input{
+width:100%;
+padding:14px;
+margin:8px 0;
+border:none;
+border-radius:12px;
+background:#2a2a2a;
+color:white;
+font-size:16px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:15px;
+border:none;
+border-radius:12px;
+background:#00c853;
+color:white;
+font-size:18px;
+font-weight:bold;
+}
+
+.noty{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+width:95%;
+max-width:360px;
+background:#222;
+padding:15px;
+border-radius:16px;
+display:none;
+box-shadow:0 0 15px rgba(0,0,0,.5);
+text-align:left;
+color:white;
+z-index:999;
+animation:slide .4s ease;
+}
+
+.noty img{
+width:45px;
+height:45px;
+border-radius:12px;
+margin-right:10px;
+object-fit:cover;
+}
+
+.row{
+display:flex;
+align-items:center;
+}
+
+.title{
+font-weight:bold;
+font-size:16px;
+}
+
+.text{
+font-size:14px;
+opacity:.8;
+margin-top:4px;
+}
+
+@keyframes slide{
+from{
+opacity:0;
+transform:translate(-50%,-30px);
+}
+to{
+opacity:1;
+transform:translate(-50%,0);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1>CAKTO</h1>
+
+<input id="icon" placeholder="Link do ícone">
+<input id="titulo" placeholder="Título">
+<input id="texto" placeholder="Texto">
+
+<button onclick="gerar()">GERAR</button>
+</div>
+
+<div class="noty" id="noty">
+<div class="row">
+<img id="img" src="">
+<div>
+<div class="title" id="tt"></div>
+<div class="text" id="tx"></div>
+</div>
+</div>
+</div>
+
+<script>
+function gerar(){
+
+let icon=document.getElementById("icon").value;
+let titulo=document.getElementById("titulo").value;
+let texto=document.getElementById("texto").value;
+
+document.getElementById("img").src=icon || "https://cdn-icons-png.flaticon.com/512/616/616554.png";
+document.getElementById("tt").innerText=titulo || "CAKTO";
+document.getElementById("tx").innerText=texto || "Nova notificação";
+
+let n=document.getElementById("noty");
+
+n.style.display="block";
+
+setTimeout(()=>{
+n.style.display="none";
+},4000);
+
+}
+</script>
+
+</body>
+</html>
